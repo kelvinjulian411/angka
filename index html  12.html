@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <title>Prediksi BBFS 7D Hari Ini</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #121212;
+      color: #f0f0f0;
+      text-align: center;
+      padding: 50px 20px;
+    }
+
+    .container {
+      max-width: 500px;
+      margin: auto;
+    }
+
+    h1 {
+      font-size: 2rem;
+      margin-bottom: 20px;
+    }
+
+    button {
+      font-size: 1.3rem;
+      padding: 10px 20px;
+      margin: 15px 5px;
+      border: none;
+      border-radius: 10px;
+      background-color: #00b894;
+      color: white;
+      cursor: pointer;
+      transition: background 0.3s ease;
+    }
+
+    button:hover {
+      background-color: #019875;
+    }
+
+    #bbfsDisplay {
+      font-size: 2.5rem;
+      margin-top: 25px;
+      padding: 20px;
+      background: #1e1e1e;
+      border-radius: 10px;
+      letter-spacing: 10px;
+      animation: fadeIn 0.5s ease-in-out;
+    }
+
+    .copy-btn {
+      background-color: #0984e3;
+    }
+
+    .copy-btn:hover {
+      background-color: #0766bd;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: scale(0.95); }
+      to   { opacity: 1; transform: scale(1); }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Prediksi BBFS 7D</h1>
+    <button id="generateBtn" title="Klik untuk hari ini">📅 Hari Ini</button>
+
+    <div id="bbfsDisplay">Klik ikon untuk generate</div>
+
+    <button id="copyBtn" class="copy-btn">📋 Salin BBFS</button>
+
+    <audio id="clickSound" src="click.mp3" preload="auto"></audio>
+  </div>
+
+  <script>
+    function generateBBFS7D() {
+      const digits = [];
+      while (digits.length < 7) {
+        const rand = Math.floor(Math.random() * 10);
+        if (!digits.includes(rand)) digits.push(rand);
+      }
+      return digits.join('');
+    }
+
+    const bbfsDisplay = document.getElementById("bbfsDisplay");
+    const generateBtn = document.getElementById("generateBtn");
+    const copyBtn = document.getElementById("copyBtn");
+    const clickSound = document.getElementById("clickSound");
+
+    generateBtn.addEventListener("click", () => {
+      const bbfs = generateBBFS7D();
+      bbfsDisplay.textContent = `BBFS: ${bbfs}`;
+      bbfsDisplay.style.animation = 'none';
+      void bbfsDisplay.offsetWidth;
+      bbfsDisplay.style.animation = 'fadeIn 0.5s ease-in-out';
+      clickSound.play();
+    });
+
+    copyBtn.addEventListener("click", () => {
+      const text = bbfsDisplay.textContent.replace('BBFS: ', '').trim();
+      if (text && text.length === 7) {
+        navigator.clipboard.writeText(text).then(() => {
+          copyBtn.textContent = "✅ Tersalin!";
+          setTimeout(() => {
+            copyBtn.textContent = "📋 Salin BBFS";
+          }, 1500);
+        });
+      }
+    });
+  </script>
+</body>
+</html>
